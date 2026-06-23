@@ -1,0 +1,113 @@
+:root {
+  --bg-dark: #07070c;
+  --panel-border: #243b55;
+  --glow-green: #00ff66;
+  --glow-orange: #ff6600;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-dark);
+  color: #fff;
+  font-family: 'Courier New', monospace;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.mission-control {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  width: 90vw;
+  max-width: 1000px;
+  height: 550px;
+  gap: 20px;
+}
+
+.panel {
+  background: #0d1117;
+  border: 2px solid var(--panel-border);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Status Indicators */
+.status-row {
+  margin: 25px 0;
+  font-weight: bold;
+  color: #555;
+  display: flex;
+  align-items: center;
+  transition: color 0.3s;
+}
+.indicator {
+  width: 12px;
+  height: 12px;
+  background: #333;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 15px;
+}
+
+.active-stage { color: #fff; }
+.complete-stage .indicator { background: var(--glow-green); box-shadow: 0 0 10px var(--glow-green); }
+.complete-stage { color: var(--glow-green); }
+
+button {
+  width: 100%;
+  padding: 15px;
+  background: transparent;
+  border: 2px solid var(--glow-orange);
+  color: var(--glow-orange);
+  font-weight: bold;
+  cursor: pointer;
+  letter-spacing: 1px;
+  box-shadow: 0 0 10px rgba(255,102,0,0.2);
+}
+button:hover {
+  background: var(--glow-orange);
+  color: #000;
+}
+
+/* Viewport & Rocket Styling */
+.viewport {
+  background: linear-gradient(to bottom, #020205, #0a1128);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.rocket-container {
+  font-size: 5rem;
+  z-index: 10;
+  position: relative;
+  bottom: 40px; /* Sitting on the pad */
+}
+
+.exhaust {
+  font-size: 2rem;
+  position: absolute;
+  bottom: -25px;
+  left: 20px;
+  opacity: 0;
+}
+
+.launch-pad {
+  width: 120px;
+  height: 10px;
+  background: #444;
+  position: absolute;
+  bottom: 30px;
+}
+
+.stars {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: radial-gradient(white 1px, transparent 1px);
+  background-size: 50px 50px;
+  opacity: 0.3;
+}

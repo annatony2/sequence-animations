@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mission Control // Orion Launch</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="mission-control">
+    <!-- Left Panel: Status Monitor -->
+    <div class="panel telemetry">
+      <h2>ORION_STAGE_MONITOR</h2>
+      <hr>
+      <div class="status-row" id="check-row">
+        <span class="indicator"></span> 1. SYSTEMS INTEGRITY
+      </div>
+      <div class="status-row" id="ignite-row">
+        <span class="indicator"></span> 2. BOOSTER IGNITION
+      </div>
+      <div class="status-row" id="launch-row">
+        <span class="indicator"></span> 3. ATMOSPHERIC ASCENT
+      </div>
+      
+      <button id="launch-btn">INITIATE LAUNCH SEQUENCE</button>
+    </div>
+
+    <!-- Right Panel: Visual Viewport -->
+    <div class="panel viewport" id="space-window">
+      <div class="stars" id="starfield"></div>
+      <div class="rocket-container" id="rocket">
+        🚀
+        <div class="exhaust" id="fire">🔥</div>
+      </div>
+      <div class="launch-pad"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
